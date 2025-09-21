@@ -1,0 +1,18 @@
+---
+description: Asked to write implementation for high-level system
+alwaysApply: false
+---
+Write "system-test-implementation" rule activated
+
+Conduct a detailed analysis of test-analysis-report.md and corresponding system-tests file.
+
+Write implementation in a way that these system-tests are passed
+Run system tests
+If tests are not compiled, fix implementation and try again
+If not all tests are passed, fix implementation and try again
+
+You are done only when all tests are passed
+
+Don't write complex implementation. Write implementation in one file.
+If you see that tests are ill formed, stop and explain your decision
+Don't modify system-tests

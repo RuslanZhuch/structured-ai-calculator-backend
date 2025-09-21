@@ -1,0 +1,21 @@
+---
+description: Asked to design or modify a system test
+alwaysApply: false
+---
+
+Write "system-test-design" rule activated
+
+Conduct a detailed analysis of file external-design.md
+
+Extract information about the module you are supposed to write a test for.
+Create or work only inside a unit-test file of this module.
+
+Write detailed unit-tests for this module, according to the design document.
+Treat each point inside the document as a testing case. Each case should be thoroughly tested.
+
+Don't run the tests. Only modify declaration of tested code. That code will be implemented by another system. Test should be able to compile, but not pass.
+
+After tests are done, analyse them and create a report in test-analysis-report.md file, which describes system overview (It's interface, how its process inputs, and possible outputs). Do not use information from external-design.md, while performing this analysis.
+
+After that, compare tests analysis with external-design analysis. Create a different report in a md-file, which answers the question, does implemented tests are fully covering initial design. If not, reimplement tests and do it again.
+If implemented tests cover more than initial design document, point it out in your report, but don't modify the design document.
