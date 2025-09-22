@@ -1,0 +1,23 @@
+---
+alwaysApply: true
+---
+
+# Project Structure
+
+## Main System Interface
+- The main system interface file and its corresponding test file are located in the root of the `src/` folder
+- The system interface is implemented in a single file
+- The specific filename is defined in `external-design.md`
+
+## Subsystems
+- The `src/` folder contains multiple subdirectories that hold subsystems used by the main system interface
+- Each subsystem has its own dedicated test file
+
+## Reports
+- The `reports/` folder contains analysis and documentation reports written by AI
+
+## Key Guidelines
+- Keep the main system interface implementation contained within one file
+- Maintain clear separation between the main interface and subsystems
+- Ensure each subsystem has proper test coverage
+- Follow the naming conventions specified in the external design document

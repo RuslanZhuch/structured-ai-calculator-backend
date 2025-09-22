@@ -1,21 +1,80 @@
 ---
-description: Asked to design or modify a system test
+description: Asked to design or modify a system test. Or 'std' key used
 alwaysApply: false
 ---
 
-Write "system-test-design" rule activated
+# System Test Design Workflow - To-Do Structure
 
-Conduct a detailed analysis of file external-design.md
+When this rule is triggered, follow this structured workflow by creating and managing todos for each major step:
 
-Extract information about the module you are supposed to write a test for.
-Create or work only inside a unit-test file of this module.
+## Phase 1: Analysis & Preparation
+- [ ] **TODO 1**: Read and analyze `external-design.md`
+  - Extract system specifications and requirements
+  - Identify the system name and location (should be in `src/` folder)
 
-Write detailed unit-tests for this module, according to the design document.
-Treat each point inside the document as a testing case. Each case should be thoroughly tested.
+- [ ] **TODO 2**: Identify target test file
+  - Locate or prepare the unit-test file for the system (e.g., `src/system_name_test.go`)
+  - Ensure proper test file structure and imports
 
-Don't run the tests. Only modify declaration of tested code. That code will be implemented by another system. Test should be able to compile, but not pass.
+## Phase 2: Test Implementation
+- [ ] **TODO 3**: Design comprehensive test cases
+  - Convert each point/requirement from external-design.md into specific test cases
+  - Plan test scenarios for edge cases, error conditions, and normal operations
+  - Ensure thorough coverage of all documented functionality
 
-After tests are done, analyse them and create a report in test-analysis-report.md file, which describes system overview (It's interface, how its process inputs, and possible outputs). Do not use information from external-design.md, while performing this analysis.
+- [ ] **TODO 4**: Implement unit tests
+  - Write detailed unit tests according to the design document
+  - Create test function declarations for the system being tested
+  - Ensure tests can compile but are designed to fail until implementation
+  - **CONSTRAINT**: Only modify test code, not the actual system implementation
 
-After that, compare tests analysis with external-design analysis. Create a different report in a md-file, which answers the question, does implemented tests are fully covering initial design. If not, reimplement tests and do it again.
-If implemented tests cover more than initial design document, point it out in your report, but don't modify the design document.
+- [ ] **TODO 5**: Create system interface stubs
+  - Create the main system interface file (e.g., `src/system_name.go`)
+  - Implement minimal function signatures and struct definitions to satisfy test imports
+  - Functions should compile but return placeholder/default values
+  - Ensure all public functions, types, and constants referenced in tests are defined
+  - **GOAL**: Tests should compile successfully but fail when run (expected behavior)
+  - **CONSTRAINT**: Focus only on interface definitions, not business logic implementation
+
+## Phase 3: Validation & Building
+- [ ] **TODO 6**: Build and validate tests
+  - Execute: `.\scripts\build-system-tests.bat [system_name]`
+  - Example: `.\scripts\build-system-tests.bat calculator`
+  - MANDATORY! Prepare the command and insert it into your to-do list for future usage 
+  - Ensure tests buid successfully
+  - Tests should compile
+  - If test did not compile, fix them
+  - **CONSTRAINT**: Do not run any other scripts
+
+## Phase 4: Analysis & Documentation
+- [ ] **TODO 7**: Create system analysis report
+  - Analyze the implemented tests (without referencing external-design.md)
+  - Create `reports/system-tests-analysis.md`
+  - Document: system interface, input processing, possible outputs
+  - Base analysis solely on test code, not design document
+
+- [ ] **TODO 8**: Create coverage comparison report
+  - Compare test analysis with external-design.md specifications
+  - Create `reports/system-tests-coverage.md`
+  - Answer: Do tests fully cover the initial design requirements?
+  - Identify any gaps or extra coverage beyond the design
+
+## Phase 5: Iteration (if needed)
+- [ ] **TODO 9**: Iterate if coverage insufficient
+  - If tests don't fully cover design: reimplement tests and repeat analysis
+  - If tests cover more than design: document this in the coverage report
+  - **CONSTRAINT**: Do not modify the external design document
+  
+## Phase 6: Run another system - Don't execute this phase
+- [ ] **TODO 10**: Activate key to procede with new rules
+  - Proceed with another rule. Choose rule by key eii
+  - Analyse it's structure, create workflow and follow it
+
+## AI Planning Guidelines:
+- Create todos at the start using the todo_write tool
+- Mark each todo as completed immediately after finishing
+- Use parallel tool calls when possible (e.g., reading multiple files)
+- Break complex todos into smaller sub-todos if needed
+- Always validate completion before moving to next phase
+- Don't run any other script, not listed above
+- Don't ask user to follow this workflow. Do it automatically

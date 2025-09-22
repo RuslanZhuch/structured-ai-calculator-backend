@@ -1,0 +1,85 @@
+---
+description: Asked to write or modify an external interface. Or 'eii' key used
+alwaysApply: false
+---
+
+# External Interface Implementation Workflow - To-Do Structure
+
+When this rule is triggered, follow this structured workflow by creating and managing todos for each major step:
+
+## Phase 1: Analysis & Preparation
+- [ ] **TODO 1**: Analyze system test analysis report
+  - Read `reports/system-tests-analysis.md` thoroughly
+  - Extract system interface requirements and specifications
+  - Identify the system name and main implementation file location
+
+- [ ] **TODO 2**: Examine existing system test file
+  - Locate and analyze the corresponding system test file (e.g., `src/system_name_test.go`)
+  - Understand test structure, expected inputs, outputs, and behaviors
+  - Identify all functions, types, and constants that need implementation
+  - **VALIDATION**: Ensure tests are well-formed and reasonable
+
+## Phase 2: Implementation Planning
+- [ ] **TODO 3**: Design implementation strategy
+  - Plan how to implement each required function based on test expectations
+  - Keep implementation simple and focused on passing tests
+  - Design data structures and algorithm approaches
+  - **CONSTRAINT**: Implementation must be contained in a single file
+
+- [ ] **TODO 4**: Create implementation skeleton
+  - Create or update the main system implementation file (e.g., `src/system_name.go`)
+  - Implement function signatures and basic structure
+  - Add necessary imports and package declarations
+  - **GOAL**: Code should compile successfully
+
+## Phase 3: Core Implementation
+- [ ] **TODO 5**: Implement system functionality
+  - Write the business logic for each function based on test requirements
+  - Focus on making tests pass rather than complex optimizations
+  - Handle edge cases and error conditions as indicated by tests
+  - **CONSTRAINT**: Keep implementation straightforward and readable
+
+## Phase 4: Test Execution & Iteration
+- [ ] **TODO 7**: Run system tests (first attempt)
+  - Execute: `.\scripts\run-system-tests.bat [system_name]`
+  - Example: `.\scripts\run-system-tests.bat calculator`
+  - Analyze test results and identify failing tests
+  - MANDATORY! Prepare the command and insert it into your to-do list for future usage 
+  - **CONSTRAINT**: Do not modify system tests. Execute only this command. Don't modify it, or combine with other commands
+
+- [ ] **TODO 8**: Fix implementation based on test results
+  - Address compilation errors if any exist
+  - Fix logic issues causing test failures
+  - Iterate on implementation to resolve failing tests
+  - **VALIDATION**: Re-run tests after each significant change
+
+- [ ] **TODO 9**: Continue iteration until all tests pass
+  - Repeat test execution and implementation fixes
+  - Monitor test output for progress
+  - **SUCCESS CRITERIA**: All system tests must pass
+  - **CONSTRAINT**: Stop and explain decision if tests appear ill-formed
+
+## Phase 5: Final Validation
+- [ ] **TODO 10**: Final test execution
+  - Run complete test suite one final time
+  - Verify all tests pass consistently
+  - Confirm implementation meets all requirements from test analysis
+  - **COMPLETION**: Mark as done only when all tests pass
+
+## AI Planning Guidelines:
+- Create todos at the start using the todo_write tool
+- Mark each todo as completed immediately after finishing
+- Use parallel tool calls when reading multiple files for analysis
+- Break complex implementation todos into smaller sub-todos if needed
+- Always run tests after implementation changes to validate progress
+- Stop and explain if tests appear malformed or unreasonable
+- Don't run any other script, not listed above
+- Don't ask user to follow this workflow. Do it automatically
+
+## Key Constraints:
+- **NO TEST MODIFICATION**: Never modify system tests
+- **SINGLE FILE**: Keep implementation in one file
+- **SIMPLE IMPLEMENTATION**: Avoid unnecessary complexity
+- **TEST-DRIVEN**: Implementation must be guided by existing tests
+- **COMPILATION FIRST**: Ensure code compiles before running tests
+- **COMPLETE SUCCESS**: Only finish when all tests pass
